@@ -212,11 +212,6 @@ def voice_analysis(request):
     if request.method == 'POST':
         audio_file = request.FILES.get('audio_file')
 
-        # extension = os.path.splitext(audio_file.name)[1]
-        # unique_name = f'temp/{uuid.uuid4()}{extension}'
-
-        # path = default_storage.save(unique_name, audio_file)
-        # full_path = default_storage.path(path)
         try:
             files = {"file": (audio_file.name, audio_file.file, audio_file.content_type)}
             response = requests.post(VOICE_DETECTOR_API_LINK, files=files)
