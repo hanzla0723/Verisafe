@@ -1,0 +1,148 @@
+{% extends "index.html" %}
+{% load static %}
+{% block linkActive %}active{% endblock linkActive %}
+{% block dropdownActive %}active{% endblock dropdownActive %}
+{% block inlineLink %}
+<link rel="stylesheet" href="{% static 'css/phishing_check.css' %}">
+{% endblock inlineLink %}
+{% block body %}
+
+<section class="verilink-hero">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="hero-tag" style="display:inline-flex; margin-bottom:1.25rem;">
+        <span class="hero-tag-dot"></span>
+        THREAT ANALYSIS — MODULE ACTIVE
+      </div>
+      <h1 class="hero-headline" style="font-size:clamp(2rem,4.5vw,3.6rem); margin-bottom:1rem;">Veri<span class="accent">Link</span></h1>
+      <p class="hero-sub" style="max-width:560px; margin:0 auto; color:white;">
+        Paste any URL and know instantly — is it safe to visit, or a phishing trap waiting to be clicked?
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="scan-section">
+  <div class="container">
+
+    <div class="scan-card glass fade-up">
+
+      <p class="section-eyebrow" style="margin-bottom:0.4rem;">Step 1 — Provide URL</p>
+      <h2 class="section-title" style="margin-bottom:0.5rem; font-size:1.35rem;">Paste a link to inspect</h2>
+      <p class="section-body" style="font-size:0.875rem; margin-bottom:2rem;">Supports any web URL — HTTP, HTTPS, shortened links, or suspicious redirects.</p>
+
+      <form id="linkForm">
+        {% csrf_token %}
+
+        <!-- URL Input -->
+        <div class="url-input-wrap">
+          <div class="url-input-box" id="urlInputBox">
+            <i class="bi bi-link-45deg url-input-icon"></i>
+            <input
+              type="text"
+              name="url"
+              id="urlInput"
+              class="url-field"
+              placeholder="https://example.com or paste any suspicious link..."
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <button type="button" class="url-clear-btn" id="urlClearBtn" title="Clear">
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- URL Preview -->
+        <div class="url-preview" id="urlPreview">
+          <div class="url-preview-row">
+            <span class="url-preview-label">Protocol</span>
+            <span class="url-preview-val" id="previewProtocol">—</span>
+          </div>
+          <div class="url-preview-row">
+            <span class="url-preview-label">Domain</span>
+            <span class="url-preview-val" id="previewDomain">—</span>
+          </div>
+          <div class="url-preview-row">
+            <span class="url-preview-label">Path</span>
+            <span class="url-preview-val" id="previewPath">—</span>
+          </div>
+          <div class="url-preview-row">
+            <span class="url-preview-label">Parameters</span>
+            <span class="url-preview-val" id="previewParams">—</span>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="submit-wrap">
+          <button type="submit" class="btn-scan" id="scanBtn" disabled>
+            <i class="bi bi-shield-check"></i>
+            Scan This Link
+          </button>
+        </div>
+
+      </form>
+
+      <!-- Scan Progress -->
+      <div class="scan-progress" id="scanProgress">
+        <div class="progress-label">
+          <span>ANALYZING...</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        <div class="scan-steps">
+          <div class="scan-step" id="step1">parsing URL structure</div>
+          <div class="scan-step" id="step2">extracting features</div>
+          <div class="scan-step" id="step3">running threat model</div>
+          <div class="scan-step" id="step4">cross-checking blacklists</div>
+          <div class="scan-step" id="step5">generating verdict</div>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="result-block" id="resultBlock">
+
+        <div class="result-verdict" id="resultVerdict"></div>
+
+        <div class="result-url" id="resultUrl"></div>
+
+        <div class="result-meta" id="resultMeta"></div>
+
+        <div class="result-signals" id="resultSignals" style="display:none;">
+          <div class="signals-label">TOP THREAT SIGNALS</div>
+          <div class="signals-grid" id="signalsGrid"></div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Info Cards -->
+    <div class="info-row">
+      <div class="info-card glass fade-up">
+        <i class="bi bi-cpu info-card-icon"></i>
+        <div class="info-card-title">52-Feature Analysis</div>
+        <p class="info-card-desc">Checks URL length, entropy, suspicious keywords, IP addresses, TLD reputation, and more — all in real time.</p>
+      </div>
+      <div class="info-card glass fade-up">
+        <i class="bi bi-database-check info-card-icon"></i>
+        <div class="info-card-title">Threat Intelligence</div>
+        <p class="info-card-desc">Cross-references against known phishing domains, blacklists, and malicious redirect patterns.</p>
+      </div>
+      <div class="info-card glass fade-up">
+        <i class="bi bi-bar-chart-line info-card-icon"></i>
+        <div class="info-card-title">Risk Breakdown</div>
+        <p class="info-card-desc">Not just a verdict — a full breakdown of which signals triggered the alert so you know exactly why.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock body %}
+{% block script %}
+  <script src="{% static "js/phishing_check.js" %}"></script>
+{% endblock script %}

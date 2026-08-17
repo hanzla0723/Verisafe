@@ -1,0 +1,123 @@
+{% extends "index.html" %}
+{% load custom_filters %}
+{% load static %}
+{% block inlineLink %}
+<link rel="stylesheet" href="{% static 'css/records.css' %}">
+<link rel="stylesheet" href="{% static 'css/pagination.css' %}">
+{% endblock inlineLink %}
+{% block profileDropActive %}active{% endblock profileDropActive %}
+{% block recordCheckActive %}active{% endblock recordCheckActive %}
+{% block body %}
+<section class="records-hero">
+  <div class="container">
+    <div class="text-center">
+      <div class="hero-tag" style="display:inline-flex; margin-bottom:1.25rem;">
+        <span class="hero-tag-dot"></span>
+        SCAN HISTORY — FORENSIC LOGS
+      </div>
+      <h1 class="hero-headline" style="font-size:clamp(2rem,4.5vw,3.6rem); margin-bottom:1rem;">Scan <span class="accent">Records</span></h1>
+      <p class="hero-sub" style="max-width:560px; margin:0 auto; color:white;">
+        Your complete forensic scan history — VeriVoice and VeriLink, all in one place.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="records-section">
+  <div class="container">
+
+    <div class="records-header">
+      <div class="records-label">
+        <i class="bi bi-archive records-label-icon"></i>
+        Records
+      </div>
+      <div class="records-filter">
+        <label class="filter-label" for="dateFilter">
+          <i class="bi bi-calendar3"></i> Filter by date
+        </label>
+        <input type="date" id="dateFilter" class="date-input">
+        <button class="filter-clear" id="clearFilter" title="Clear filter" style="display:none;">
+          <i class="bi bi-x"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Main glass container ── -->
+    <div class="records-card glass">
+
+      <!-- Tabs -->
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="voice">
+          <i class="bi bi-mic-fill"></i>
+          <span>Voice Scans</span>
+        </button>
+        <button class="tab-btn" data-tab="link">
+          <i class="bi bi-link-45deg"></i>
+          <span>Link Scans</span>
+        </button>
+        <div class="tab-indicator" id="tabIndicator"></div>
+      </div>
+
+      <!-- ── VOICE TAB ── -->
+      <div class="tab-content active" id="tab-voice">
+        {% if voice_records %}
+          <div class="record-count">
+            <span id="voiceCount">{{ voice_records.paginator.count }}</span> scan{{ voice_records.paginator.count|pluralize }} found
+          </div>
+          <div class="records-list" id="voiceList">
+            {% include "voice_records.html" %}
+          </div>
+        {% else %}
+          <div class="empty-state" id="voiceEmpty">
+            <i class="bi bi-mic-mute empty-icon"></i>
+            <div class="empty-title">No voice scans yet</div>
+            <p class="empty-sub">Upload an audio file on the VeriVoice page to get started.</p>
+            <a href="/voice_analysis" class="empty-cta">
+              <i class="bi bi-mic-fill"></i> Go to VeriVoice
+            </a>
+          </div>
+        {% endif %}
+
+        <div class="empty-state" id="voiceFilterEmpty" style="display:none;">
+          <i class="bi bi-calendar-x empty-icon"></i>
+          <div class="empty-title">No scans on this date</div>
+          <p class="empty-sub">Try a different date or clear the filter.</p>
+        </div>
+      </div>
+
+      <!-- ── LINK TAB ── -->
+      <div class="tab-content" id="tab-link">
+        {% if urls_records %}
+          <div class="record-count">
+            <span id="linkCount">{{ urls_records.paginator.count }}</span> scan{{ urls_records.paginator.count|pluralize }} found
+          </div>
+          <div class="records-list" id="linkList">
+            {% include "url_records.html" %}
+          </div>
+        {% else %}
+          <div class="empty-state" id="linkEmpty">
+            <i class="bi bi-link empty-icon"></i>
+            <div class="empty-title">No link scans yet</div>
+            <p class="empty-sub">Paste a suspicious URL on the VeriLink page to get started.</p>
+            <a href="/phishing_check" class="empty-cta">
+              <i class="bi bi-link-45deg"></i> Go to VeriLink
+            </a>
+          </div>
+        {% endif %}
+
+        <div class="empty-state" id="linkFilterEmpty" style="display:none;">
+          <i class="bi bi-calendar-x empty-icon"></i>
+          <div class="empty-title">No scans on this date</div>
+          <p class="empty-sub">Try a different date or clear the filter.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock body %}
+{% block script %}
+  <script src="{% static 'js/record.js' %}"></script>
+{% endblock script %}

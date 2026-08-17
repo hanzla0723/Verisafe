@@ -1,0 +1,59 @@
+{% load custom_filters %}
+<div data-total="{{ voice_records.paginator.count }}">
+{% for r in voice_records %}
+<div class="record-item fade-up" data-date="{{ r.date_time_verified|date:'Y-m-d' }}">
+  <div class="record-icon-wrap {% if r.verdict == 'Real' %}human{% else %}ai{% endif %}">
+    <i class="bi {% if r.verdict == 'Real' %}bi-person-check{% else %}bi-robot{% endif %}"></i>
+  </div>
+  <div class="record-main">
+    <div class="record-title">{{ r.file_name }}</div>
+    <div class="record-sub">
+      <span class="record-meta-item" style="font-size: 1rem; font-family: var(--font-body);">
+        <i class="bi bi-hdd"></i> {{ r.file_size|to_mb }} MB
+      </span>
+      <span class="record-meta-item" style="font-size: 1rem; font-family: var(--font-body);">
+        <i class="bi bi-clock"></i> {{ r.date_time_verified|date:"M d, Y · H:i" }}
+      </span>
+    </div>
+  </div>
+  <div class="record-right">
+    <div class="verdict-badge {% if r.verdict == 'Real' %}human{% else %}ai{% endif %}" style="font-size: 1rem; font-family: var(--font-body);">
+      {% if r.verdict == 'Real' %}
+        <i class="bi bi-shield-check"></i> Human
+      {% else %}
+        <i class="bi bi-robot"></i> AI Generated
+      {% endif %}
+    </div>
+    <div class="confidence-val" style="font-size: 1rem; font-family: var(--font-body);">{{ r.confidence }}% confidence</div>
+  </div>
+</div>
+{% endfor %}
+
+{% if voice_records.paginator.num_pages > 1 and voice_records.object_list %}
+<div class="pagination-bar" data-tab="voice">
+  {% if voice_records.has_previous %}
+    <button class="page-btn" data-page="{{ voice_records.previous_page_number }}">
+      <i class="bi bi-chevron-left"></i>
+    </button>
+  {% else %}
+    <button class="page-btn" disabled>
+      <i class="bi bi-chevron-left"></i>
+    </button>
+  {% endif %}
+
+  <span class="page-info">
+    Page {{ voice_records.number }} of {{ voice_records.paginator.num_pages }}
+  </span>
+
+  {% if voice_records.has_next %}
+    <button class="page-btn" data-page="{{ voice_records.next_page_number }}">
+      <i class="bi bi-chevron-right"></i>
+    </button>
+  {% else %}
+    <button class="page-btn" disabled>
+      <i class="bi bi-chevron-right"></i>
+    </button>
+  {% endif %}
+</div>
+{% endif %}
+</div>

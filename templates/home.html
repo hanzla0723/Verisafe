@@ -1,0 +1,260 @@
+{% extends "index.html" %}
+{% load static %}
+{% block homeActive %}active{% endblock homeActive %}
+
+{% block body %}
+  <section class="hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+
+          <div class="hero-tag fade-up">
+            <span class="hero-tag-dot"></span>
+            SYSTEM ONLINE — FORENSIC ANALYSIS READY
+          </div>
+
+          <h1 class="hero-headline fade-up">
+            Don't trust.<br>
+            <span class="accent">Verify.</span>
+          </h1>
+
+          <p class="hero-sub fade-up">
+            VeriSafe detects AI-generated voices and phishing URLs before they cause harm.
+            Forensic-grade tools — built for everyone.
+          </p>
+
+          <div class="hero-btns fade-up">
+            <a href="#detectors" class="btn-primary-cyan">Start Scanning <i class="bi bi-arrow-right"></i></a>
+            <a href="/about" class="btn-ghost">Learn More <i class="bi bi-info-circle"></i></a>
+          </div>
+
+          <div class="hero-stats fade-up">
+            <div class="hud-stat">
+              <span class="hud-stat-num">88.9%</span>
+              <span class="hud-stat-label">Voice detection accuracy</span>
+            </div>
+            <div class="hud-divider"></div>
+            <div class="hud-stat">
+              <span class="hud-stat-num">90.6%</span>
+              <span class="hud-stat-label">Phishing Url detection accuracy</span>
+            </div>
+            <div class="hud-divider"></div>
+            <div class="hud-stat">
+              <span class="hud-stat-num">&lt;5s</span>
+              <span class="hud-stat-label">Average scan time</span>
+            </div>
+            <div class="hud-divider"></div>
+            <div class="hud-stat">
+              <span class="hud-stat-num">{{threats_detected}}</span>
+              <span class="hud-stat-label">Threats detected</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ════════════════════════════
+       DETECTOR CARDS
+  ════════════════════════════ -->
+  <section id="detectors" class="detectors section-scrim">
+    <div class="container">
+
+      <div class="text-center mb-5 fade-up">
+        <p class="section-eyebrow">Detection Suite</p>
+        <h2 class="section-title">Two tools. Zero guesswork.</h2>
+        <p class="section-body" style="max-width:500px;margin:0 auto; color: cyan;">Pick your threat type and let VeriSafe handle the forensic heavy lifting.</p>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+
+        <div class="col-md-6 col-lg-5 fade-up">
+          <div class="detector-card glass d-flex flex-column">
+            <div>
+              <i class="bi bi-mic-fill card-icon"></i>
+              <h3 class="card-title">VeriVoice</h3>
+              <h4 class="card-desc">Synthetic Voice Recognizer</h4>
+              <p class="card-desc">Upload any audio clip and find out instantly — is it a real human voice, or AI-generated? Deep acoustic analysis gives you a clear, confident verdict.</p>
+            </div>
+            <a href="/voice_analysis" class="proceed-btn">Proceed <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-5 fade-up">
+          <div class="detector-card glass d-flex flex-column">
+            <div>
+              <i class="bi bi-link-45deg card-icon"></i>
+              <h3 class="card-title">VeriLink</h3>
+              <h4 class="card-desc">Suspicious Link Detector</h4>
+              <p class="card-desc">Paste any suspicious link and know instantly whether it's safe — or a phishing trap waiting to be clicked. Checked against live threat intelligence in real time.</p>
+            </div>
+            <a href="/phishing_check" class="proceed-btn">Proceed <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ════════════════════════════
+       HOW IT WORKS
+  ════════════════════════════ -->
+  <section class="how-section section-scrim">
+    <div class="container">
+
+      <div class="row g-5 align-items-center">
+
+        <div class="col-lg-5 fade-up">
+          <p class="section-eyebrow">How it works</p>
+          <h2 class="section-title">Forensic results in three steps.</h2>
+          <p class="section-body mb-5">No technical knowledge needed. VeriSafe handles the complexity — you get the answer.</p>
+
+          <div class="step-row">
+            <div class="step-num-col">
+              <div class="step-num">01</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Upload or paste</div>
+              <p class="step-desc">Drop in an audio file or paste a URL. Supported formats: MP3, WAV, M4A, OGG, and any web link.</p>
+            </div>
+          </div>
+
+          <div class="step-row">
+            <div class="step-num-col">
+              <div class="step-num">02</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">AI analysis runs</div>
+              <p class="step-desc">Our models scan acoustic signatures or cross-reference the URL against live threat databases — all in under 5 seconds.</p>
+            </div>
+          </div>
+
+          <div class="step-row">
+            <div class="step-num-col">
+              <div class="step-num">03</div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Get your verdict</div>
+              <p class="step-desc">A clear REAL / AI-GENERATED or SAFE / PHISHING result — with a confidence score and threat breakdown.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 offset-lg-1 fade-up">
+          <div class="hud-terminal glass">
+            <div class="hud-line-muted">// VeriSafe forensic engine v1.0.0</div>
+            <div class="hud-line-muted">// initializing scan sequence...</div>
+            <br>
+            <div>$ scan --mode voice --file "sample.mp3"</div>
+            {% comment %} <div>$ scan --mode url --link "https://www.sample.com/path"</div> {% endcomment %}
+            <br>
+            <div class="hud-line-muted">  loading acoustic model......... OK</div>
+            <div class="hud-line-muted">  extracting Mel-Spectrogram........ OK</div>
+            <div class="hud-line-muted">  running synthetic voice detection........... OK</div>
+            <div class="hud-line-muted">  cross-checking signatures....... OK</div>
+            <br>
+            <div>  RESULT: <span style="color:#ff4d4d;font-weight:700;">AI-GENERATED</span></div>
+            <div class="hud-line-muted">  confidence: 97.3%</div>
+            {% comment %} <div class="hud-line-muted">  model fingerprint: ElevenLabs v3</div> {% endcomment %}
+            <div class="hud-line-muted">  scan duration: 1.84s</div>
+            <br>
+            <div>$ <span class="hud-bar"></span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ════════════════════════════
+       STATS + TESTIMONIALS
+  ════════════════════════════ -->
+  <section class="stats-section section-scrim">
+    <div class="container">
+
+      <div class="text-center mb-5 fade-up">
+        <p class="section-eyebrow">By the numbers</p>
+        <h2 class="section-title">Trusted. Tested. Proven.</h2>
+      </div>
+
+      <div class="row g-3 justify-content-center mb-5">
+        <div class="col-6 col-md-3 fade-up">
+          <div class="big-stat glass">
+            <div class="big-stat-num">88.9%</div>
+            <div class="big-stat-label">Voice detection accuracy rate</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 fade-up">
+          <div class="big-stat glass">
+            <div class="big-stat-num">90.6%</div>
+            <div class="big-stat-label">Voice detection accuracy rate</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 fade-up">
+          <div class="big-stat glass">
+            <div class="big-stat-num">{{threats_detected}}</div>
+            <div class="big-stat-label">Total threats detected to date</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 fade-up">
+          <div class="big-stat glass">
+            <div class="big-stat-num">&lt;5s</div>
+            <div class="big-stat-label">Average time to verdict</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+
+        <div class="col-md-4 fade-up">
+          <div class="testimonial-card glass">
+            <p class="t-quote">"I got a voicemail from what sounded exactly like my bank manager. VeriSafe flagged it as AI-generated in 2 seconds. Saved me from a serious scam."</p>
+            <div class="t-author">
+              <div class="t-avatar">SA</div>
+              <div>
+                <div class="t-name">Sarah A.</div>
+                <div class="t-role">General user, Karachi</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 fade-up">
+          <div class="testimonial-card glass">
+            <p class="t-quote">"We integrated VeriSafe into our security workflow. The Link Inspector alone has blocked dozens of spear-phishing attempts targeting our team."</p>
+            <div class="t-author">
+              <div class="t-avatar">MR</div>
+              <div>
+                <div class="t-name">Marcus R.</div>
+                <div class="t-role">IT Security Lead</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 fade-up">
+          <div class="testimonial-card glass">
+            <p class="t-quote">"As a researcher studying synthetic media, VeriSafe's confidence scoring and model fingerprinting features are genuinely impressive. A real forensic tool."</p>
+            <div class="t-author">
+              <div class="t-avatar">DK</div>
+              <div>
+                <div class="t-name">Dr. D. Khan</div>
+                <div class="t-role">AI Security Researcher</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+{% endblock body %}

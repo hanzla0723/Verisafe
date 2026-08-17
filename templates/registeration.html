@@ -1,0 +1,139 @@
+{% extends "index.html" %}
+{% load static %}
+{% block inlineLink %}
+<link rel="stylesheet" href="{% static 'css/change_pass.css' %}">
+<link rel="stylesheet" href="{% static 'css/strength_meter.css' %}">
+{% endblock inlineLink %}
+{% block inlineCSS %}
+/* ── Error message ── */
+.error-msg {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #ff4d4d;
+  margin-top: 0.45rem;
+  min-height: 1.1rem;
+  transition: color 0.2s;
+}
+
+/* Confirm-password states */
+.error-msg.confirm-match    { color: #00e5a0; }
+.error-msg.confirm-no-match { color: #ff4d4d; }
+
+/* Red border on field-wrap when invalid */
+.field-wrap.is-invalid .field-input {
+  border-color: rgba(255, 77, 77, 0.7) !important;
+  box-shadow: 0 0 0 3px rgba(255, 77, 77, 0.1) !important;
+}
+{% endblock inlineCSS %}
+{% block body %}
+<section class="pwd-section" style="margin-top: 100px;">
+  <div class="container">
+    <div class="pwd-card glass fade-up">
+
+      <p class="section-eyebrow" style="margin-bottom:0.4rem;">New Account</p>
+      <h2 class="section-title" style="margin-bottom:0.25rem; font-size:1.35rem;">Join VeriSafe</h2>
+      <p class="section-body" style="font-size:0.875rem; margin-bottom:2rem;">
+        Set up your account and start protecting your digital identity today.
+      </p>
+
+      <form method="post" action="/register" id="registerationForm">
+        {% csrf_token %}
+        <div class="container" style="margin-bottom: -15px;">
+          <div class="row">
+            <div class="field-group col-md-6" style="margin-bottom: 0px; padding-left: 0px;">
+              <label class="field-label" for="firstName">First Name</label>
+              <div class="field-wrap">
+                <i class="bi bi-person field-icon"></i>
+                <input type="text" id="firstName" name="firstName" class="field-input" placeholder="John">
+              </div>
+              <p class="error-msg" id="firstName-error"></p>
+            </div>
+
+            <div class="field-group col-md-6" style="margin-bottom: 0px; padding-left: 0px;">
+              <label class="field-label" for="lastName">Last Name</label>
+              <div class="field-wrap">
+                <i class="bi bi-person field-icon"></i>
+                <input type="text" id="lastName" name="lastName" class="field-input" placeholder="Doe">
+              </div>
+              <p class="error-msg" id="lastName-error"></p>
+            </div>
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom: 0px;">
+          <label class="field-label" for="username">Username</label>
+          <div class="field-wrap">
+            <i class="bi bi-at field-icon"></i>
+            <input type="text" id="username" name="username" class="field-input" placeholder="john112">
+          </div>
+          <p class="error-msg" id="username-error"></p>
+        </div>
+
+        <div class="field-group" style="margin-bottom: 0px; margin-top: -10px;">
+          <label class="field-label" for="email">Email Address</label>
+          <div class="field-wrap">
+            <i class="bi bi-envelope field-icon"></i>
+            <input type="email" id="email" name="email" class="field-input" placeholder="you@example.com">
+          </div>
+          <p class="error-msg" id="email-error"></p>
+        </div>
+
+        <!-- Phone -->
+        <div class="field-group" style="margin-bottom: 0px; margin-top: -10px;">
+          <label class="field-label" for="mobile">Phone Number</label>
+          <div class="field-wrap">
+            <i class="bi bi-telephone field-icon"></i>
+            <input type="tel" id="mobile" name="mobile" class="field-input" placeholder="03001234567">
+          </div>
+          <p class="error-msg" id="mobile-error"></p>
+        </div>
+
+        <div class="field-group" style="margin-bottom: 0px; margin-top: -10px;">
+          <label class="field-label" for="password">Password</label>
+          <div class="field-wrap">
+            <i class="bi bi-lock field-icon"></i>
+            <input type="password" id="password" name="password" class="field-input" placeholder="Create a password" autocomplete="new-password">
+            <button type="button" class="toggle-eye" data-target="password" title="Show/hide">
+              <svg id="eye-icon-1" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+              </svg>
+            </button>
+          </div>
+          <p class="error-msg" id="password-error" style="margin-bottom: -10px;"></p>
+          {% include "strength_meter.html" %}
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="field-group" style="margin-bottom: 0px; margin-top: 20px;">
+          <label class="field-label" for="confirmPassword">Confirm Password</label>
+          <div class="field-wrap">
+            <i class="bi bi-lock-fill field-icon"></i>
+            <input type="password" id="confirmPassword" name="confirmPassword" class="field-input" placeholder="Repeat your password" autocomplete="new-password">
+            <button type="button" class="toggle-eye" data-target="confirmPassword" title="Show/hide">
+              <svg id="eye-icon-2" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+              </svg>
+            </button>
+          </div>
+          <p class="error-msg" id="confirmPassword-error"></p>
+        </div>
+
+        <!-- Submit -->
+        <div class="submit-wrap">
+          <button type="submit" class="btn-scan" id="regSubmitBtn" disabled>
+            <i class="bi bi-person-plus"></i>
+            Create Account
+          </button>
+          <a href="/login" class="btn-cancel">Already have an account?</a>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</section>
+
+{% endblock body %}
+{% block script %}
+<script src="{% static 'js/form_validation.js' %}"></script>
+{% endblock script %}

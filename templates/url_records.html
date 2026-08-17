@@ -1,0 +1,65 @@
+{% load custom_filters %}
+<div data-total="{{ urls_records.paginator.count }}">
+{% for r in urls_records %}
+<div class="record-item fade-up" data-date="{{ r.date_time_verified|date:'Y-m-d' }}">
+  <div class="record-icon-wrap {{ r.verdict|lower }}">
+    <i class="bi {% if r.verdict|lower == 'safe' %}bi-shield-check{% else %}bi-shield-x{% endif %}"></i>
+  </div>
+  <div class="record-main">
+    <div class="record-title record-url" style="font-size: 1rem; font-family: var(--font-body);">{{ r.url }}</div>
+    <div class="record-sub">
+      <span class="record-meta-item" style="font-size: 0.7rem; font-family: var(--font-body);">
+        <i class="bi bi-clock"></i> {{ r.date_time_verified|date:"M d, Y · H:i" }}
+      </span>
+    </div>
+    {% if r.parsed_signals %}
+    <div class="signals-row">
+      {% for sig in r.parsed_signals|slice:":3" %}
+      <span class="signal-chip" style="font-size: 0.8rem; font-family: var(--font-body);">
+        {{ sig.0 }}: {{ sig.1 }}
+      </span>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  <div class="record-right">
+    <div class="verdict-badge {{ r.verdict|lower }}" style="font-size: 1rem; font-family: var(--font-body);">
+      {% if r.verdict|lower == 'safe' %}
+        <i class="bi bi-shield-check"></i> Safe
+      {% else %}
+        <i class="bi bi-shield-x"></i> Phishing
+      {% endif %}
+    </div>
+    <div class="confidence-val" style="font-size: 1rem; font-family: var(--font-body);">{{ r.confidence }}% conf · {{ r.risk_score }}% risk</div>
+  </div>
+</div>
+{% endfor %}
+
+{% if urls_records.paginator.num_pages > 1 and urls_records.object_list %}
+<div class="pagination-bar" data-tab="link">
+  {% if urls_records.has_previous %}
+    <button class="page-btn" data-page="{{ urls_records.previous_page_number }}">
+      <i class="bi bi-chevron-left"></i>
+    </button>
+  {% else %}
+    <button class="page-btn" disabled>
+      <i class="bi bi-chevron-left"></i>
+    </button>
+  {% endif %}
+
+  <span class="page-info">
+    Page {{ urls_records.number }} of {{ urls_records.paginator.num_pages }}
+  </span>
+
+  {% if urls_records.has_next %}
+    <button class="page-btn" data-page="{{ urls_records.next_page_number }}">
+      <i class="bi bi-chevron-right"></i>
+    </button>
+  {% else %}
+    <button class="page-btn" disabled>
+      <i class="bi bi-chevron-right"></i>
+    </button>
+  {% endif %}
+</div>
+{% endif %}
+</div>

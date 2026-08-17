@@ -1,0 +1,204 @@
+{% extends "index.html" %}
+{% load static %}
+{% block inlineLink %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+{% endblock inlineLink %}
+{% block aboutActive %}active{% endblock aboutActive %}
+{% block body %}
+<!-- ── Hero ── -->
+  <section class="about-hero">
+    <div class="container">
+      <div class="hero-glass-wrap glass">
+        <p class="hero-eyebrow">About VeriSafe</p>
+        <h1 class="hero-headline">
+          The internet got harder<br>to trust.<br>
+          <span>We're fixing that.</span>
+        </h1>
+        <p class="hero-sub">
+          AI can clone a voice in seconds. Phishing links look identical to real ones.
+          VeriSafe gives everyone the tools to fight back — no technical background needed.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ── The Problem ── -->
+  <section class="about-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5 fade-up">
+          <p class="section-eyebrow">The problem</p>
+          <h2 class="section-title">Synthetic threats are everywhere and growing fast.</h2>
+          <p class="section-body">
+            Deepfake audio is being used to impersonate executives, defraud families, and spread disinformation.
+            Phishing URLs are becoming indistinguishable from legitimate sites.
+            Most people encounter these threats with zero tools to verify what's real.
+          </p>
+        </div>
+        <div class="col-lg-7">
+          <div class="row g-3">
+            <div class="col-6 fade-up">
+              <div class="stat-card glass">
+                <div class="stat-number">5s</div>
+                <div class="stat-label">is all it takes to clone a human voice with modern AI</div>
+              </div>
+            </div>
+            <div class="col-6 fade-up">
+              <div class="stat-card glass">
+                <div class="stat-number">1 in 3</div>
+                <div class="stat-label">phishing attacks now use AI-crafted content to evade detection</div>
+              </div>
+            </div>
+            <div class="col-6 fade-up">
+              <div class="stat-card glass">
+                <div class="stat-number">$2.9B</div>
+                <div class="stat-label">lost globally to voice scams and phishing fraud in 2024</div>
+              </div>
+            </div>
+            <div class="col-6 fade-up">
+              <div class="stat-card glass">
+                <div class="stat-number">72%</div>
+                <div class="stat-label">of people cannot reliably tell an AI voice from a real one</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ── What We Do ── -->
+  <section class="about-section">
+    <div class="container">
+      <div class="row justify-content-center mb-5 fade-up">
+        <div class="col-lg-6 text-center">
+          <p class="section-eyebrow">What we do</p>
+          <h2 class="section-title">Two tools. One mission.</h2>
+          <p class="section-body">VeriSafe puts forensic-grade verification in your hands — fast, private, and built for everyone.</p>
+        </div>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-lg-5 fade-up">
+          <div class="tool-block glass">
+            <i class="bi bi-mic-fill tool-icon"></i>
+            <div>
+              <div class="tool-title">VeriSafe</div>
+              <p class="tool-desc">Upload any audio clip and find out instantly — is it a real human voice, or AI-generated? Our model runs deep acoustic analysis to give you a clear, confident verdict.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5 fade-up">
+          <div class="tool-block glass">
+            <i class="bi bi-link-45deg tool-icon"></i>
+            <div>
+              <div class="tool-title">VeriLink</div>
+              <p class="tool-desc">Paste any suspicious link and know instantly whether it's safe — or a phishing trap waiting to be clicked. Checked against live threat intelligence databases in real time.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ── Who It's For ── -->
+  <section class="about-section">
+    <div class="container">
+      <div class="text-center mb-5 fade-up">
+        <p class="section-eyebrow">Who it's for</p>
+        <h2 class="section-title">Built for everyone. Trusted by professionals.</h2>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-4 fade-up">
+          <div class="audience-card glass">
+            <div class="audience-icon"><i class="bi bi-person-fill"></i></div>
+            <div class="audience-title">Everyday Users</div>
+            <p class="audience-desc">Got a suspicious voicemail from a family member? Received a link that looks off? VeriSafe gives you answers in seconds — no tech skills required.</p>
+          </div>
+        </div>
+        <div class="col-md-4 fade-up">
+          <div class="audience-card glass">
+            <div class="audience-icon"><i class="bi bi-shield-fill-check"></i></div>
+            <div class="audience-title">Security Researchers</div>
+            <p class="audience-desc">Analyze synthetic media at scale. Verify audio samples, stress-test detection models.</p>
+          </div>
+        </div>
+        <div class="col-md-4 fade-up">
+          <div class="audience-card glass">
+            <div class="audience-icon"><i class="bi bi-buildings-fill"></i></div>
+            <div class="audience-title">Businesses & Teams</div>
+            <p class="audience-desc">Protect your organization from voice-based social engineering and phishing attacks targeting your employees and customers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ── Why Trust Us ── -->
+  <section class="about-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+          <div class="col-lg-5 fade-up">
+            <p class="section-eyebrow">Why trust us</p>
+            <h2 class="section-title">Built on real forensic science.</h2>
+            <p class="section-body">
+              VeriSafe isn't guessing. Our models are trained specifically for audio forensics and real-time threat detection — not repurposed general-purpose AI.
+            </p>
+          </div>
+          <div class="col-lg-6 offset-lg-1 p-4 glass fade-up trust-items-panel">
+            <div class="trust-item">
+              <div class="trust-icon"><i class="bi bi-cpu-fill"></i></div>
+            <div>
+            <div class="trust-text-title">Advanced AI models</div>
+              <p class="trust-text-desc">Trained on large-scale datasets of real and synthetic audio to detect even the latest generation of voice cloning tools.</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon"><i class="bi bi-database-fill-check"></i></div>
+            <div>
+              <div class="trust-text-title">Live threat intelligence</div>
+              <p class="trust-text-desc">URLs are cross-referenced against continuously updated phishing and malware databases — not a static list.</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon"><i class="bi bi-lock-fill"></i></div>
+            <div>
+              <div class="trust-text-title">Privacy first</div>
+              <p class="trust-text-desc">Your audio files and URLs are analyzed and never stored. What you upload stays yours.</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon"><i class="bi bi-lightning-fill"></i></div>
+            <div>
+              <div class="trust-text-title">Fast results</div>
+              <p class="trust-text-desc">No waiting around. Forensic-grade analysis delivered in seconds, not minutes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ── CTA ── -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-glass glass fade-up">
+        <h2 class="cta-title">Ready to verify?</h2>
+        <p class="cta-sub">Start scanning voices and links for free — no account needed to try.</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+          <a href="/#detectors" class="btn-cyan">Start Scanning <i class="bi bi-arrow-right"></i></a>
+          <a href="/" class="btn-outline-cyan">Go to Home</a>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock body %}
