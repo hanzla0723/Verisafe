@@ -1,0 +1,186 @@
+.navbar {
+    /* Dark glass effect to match the card */
+    /* 1. Remove rounded corners */
+    border-radius: 0 !important;
+    background-color: rgba(15, 23, 42, 0.6) !important; 
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    
+    /* Subtle neon border at the bottom */
+    border-bottom: 1px solid rgba(168, 85, 247, 0.3);
+    padding: 0.8rem 1rem;
+    z-index: 9999;
+}
+
+.navbar-brand {
+    /* Cyan glow for the brand name */
+    color: #06b6d4 !important;
+    font-weight: 800;
+    text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+}
+
+.nav-link {
+    color: #cbd5e1 !important; /* Soft grey for links */
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #06b6d4 !important; /* Glow cyan on hover */
+}
+
+.card {
+    /* Tech-Noir DARK Glass effect: Very low opacity dark background */
+    background-color: rgba(15, 23, 42, 0.4) !important; 
+    
+    /* Stronger blur makes the technical background look premium */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    
+    /* Thin neon purple border to match the image center */
+    border: 1px solid rgba(168, 85, 247, 0.4); 
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+}
+
+.card h3.fw-bold {
+    /* Title in Bright Neon Cyan (from the right side of your image) */
+    color: #06b6d4 !important; 
+    text-shadow: 0 0 10px rgba(6, 182, 212, 0.8);
+}
+
+.card label, .card .form-check-label {
+    /* Labels in Soft White so they remain readable */
+    color: #ffffff !important; 
+}
+
+.card a.text-decoration-none {
+    /* Links in Bright Neon Cyan */
+    color: #06b6d4 !important; 
+}
+
+.card .text-secondary {
+    /* Subtitles in a soft lavender (mix of purple/white) */
+    color: #e9d5ff !important; 
+}
+
+.form-control {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff !important;
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.form-control:focus {
+    border-color: #06b6d4;
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+}
+
+/* 1. Flatten the card and set white text */
+.success-card {
+    background-color: rgba(15, 23, 42, 0.4) !important;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    
+    /* Remove rounded corners */
+    border-radius: 0 !important; 
+    
+    /* Force white text for all headers and links inside */
+    color: #ffffff !important;
+}
+
+/* 2. Style the specific elements to be white */
+.success-card h3, 
+.success-card a {
+    color: #ffffff !important;
+    text-decoration: none;
+}
+
+.success-card a:hover {
+    text-decoration: underline;
+    color: #06b6d4 !important; /* Subtle cyan hint on hover */
+}
+
+/* 3. Create the margin from the fixed navbar */
+.content-wrapper {
+    margin-top: 100px; /* Adjust this value based on your navbar height */
+}
+.navbar .dropdown-menu {
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 255, 255, 0.15);
+    border-radius: 10px;
+}
+
+.navbar .dropdown-menu .dropdown-item {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.navbar .dropdown-menu .dropdown-item:hover {
+    background: rgba(0, 255, 255, 0.08);
+    color: #00e5ff;
+}
+
+.navbar .dropdown-menu .dropdown-divider {
+    border-color: rgba(0, 255, 255, 0.1);
+}
+
+.navbar .dropdown-menu .dropdown-item.text-danger {
+    color: #ff4d4d !important;
+}
+
+.navbar .dropdown-menu .dropdown-item.text-danger:hover {
+    background: rgba(255, 77, 77, 0.08);
+    color: #ff4d4d !important;
+}
+
+/* In your home.css or base CSS */
+
+/* Push messages below fixed navbar */
+.messages-container {
+  position: fixed;
+  top: 70px; /* same as navbar height */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  width: 100%;
+  max-width: 500px;
+  padding: 0 16px;
+}
+
+/* Style alerts to match dark theme */
+.messages-container .alert {
+  background: rgba(5, 2, 15, 0.85) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 229, 255, 0.2) !important;
+  border-radius: 8px !important;
+  color: var(--text-white) !important;
+  font-family: 'Exo 2', sans-serif;
+  font-size: 13.5px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.messages-container .alert-success {
+  border-color: rgba(0, 229, 255, 0.4) !important;
+  color: var(--cyan) !important;
+}
+
+.messages-container .alert-danger,
+.messages-container .alert-error {
+  border-color: rgba(239, 68, 68, 0.4) !important;
+  color: #f87171 !important;
+}
+
+.messages-container .alert-warning {
+  border-color: rgba(251, 191, 36, 0.4) !important;
+  color: #fbbf24 !important;
+}
+
+.messages-container .btn-close {
+  filter: invert(1);
+  opacity: 0.6;
+}
