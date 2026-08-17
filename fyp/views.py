@@ -35,7 +35,7 @@ def format_number(n):
 def send_mail(user, email, type):
         uid = urlsafe_base64_encode(force_bytes(user.pk))
         token = default_token_generator.make_token(user)
-        link = f"http://127.0.0.1:8000/activate/{uid}/{token}/"
+        link = f"https://verisafe-production.up.railway.app/activate/{uid}/{token}/"
 
         if type == "verification":
             message = render_to_string('activation_email.html', {
