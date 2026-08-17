@@ -6,11 +6,10 @@ from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
 from django.utils.encoding import force_bytes, force_str
 from django.contrib.auth.tokens import default_token_generator
 from django.template.loader import render_to_string
-from django.core.mail import EmailMessage
 from django.http import JsonResponse
 from .dbModels import *
 from django.core.files.storage import default_storage
-import time, ast
+import time, ast, os
 from django.core.paginator import Paginator
 from  django_ratelimit.decorators import ratelimit
 from django.core.exceptions import PermissionDenied
@@ -42,19 +41,29 @@ def send_mail(user, email, type):
             message = render_to_string('activation_email.html', {
                 'user': user,
                 'link': link})
-            email_msg = EmailMessage("Activate your VeriSafe account", message, to=[email])
-            email_msg.content_subtype = 'html'
-            email_msg.send()
-
+            subject = "Activate your VeriSafe account"
+            
         if type == "reset":
             message = render_to_string('password_reset_email.html', {
             'user': user,
             'link': link,
             })
-            email_msg = EmailMessage("Reset your VeriSafe password", message, to=[email])
-            email_msg.content_subtype = 'html'
-            email_msg.send()
+            subject = "Reset your VeriSafe password"
 
+        url = "https://api.brevo.com/v3/smtp/email"
+        headers = {
+            "accept": "application/json",
+            "api-key": os.environ.get("BREVO_API_KEY"),
+            "content-type": "application/json"
+        }
+
+        payload = {
+            "sender": {"name": "VeriSafe", "email": os.environ.get("BREVO_SENDER_EMAIL")},
+            "to": [{"email": email}],
+            "subject": subject,
+            "htmlContent": message
+        }
+        requests.post(url, json=payload, headers=headers)
 # VIEWS
 def home(request):
     threat_detected_object = Threats_Detected.objects.get(name='threat')
