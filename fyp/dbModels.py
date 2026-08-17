@@ -36,7 +36,7 @@ class Urls_Record(models.Model):
     verdict = models.CharField(max_length=100, default='')
     confidence = models.FloatField(default=0.0)
     risk_score = models.FloatField(default=0.0)
-    top_signals = models.CharField(default='')
+    top_signals = models.CharField(default='', max_length=9999)
     date_time_verified = models.DateTimeField(auto_now_add=True)
 
     def __str__(self) -> str:
