@@ -4,7 +4,6 @@ from django.db import models
 class Userdetail(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, primary_key=True)
     username = models.CharField(max_length=60, default="")
-    phone = models.CharField(max_length=40, null=True)
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

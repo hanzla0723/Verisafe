@@ -127,7 +127,6 @@ def register(request):
         email = request.POST['email'].lower()
         username = request.POST['username'].lower()
         password = request.POST['password']
-        phone = request.POST['mobile']
 
         if User.objects.filter(username = username).first():
             messages.error(request, "This username is already taken")
@@ -143,7 +142,7 @@ def register(request):
             user.first_name = firstName
             user.last_name = lastName
 
-            userinfo = Userdetail(user=User.objects.filter(username=username).first(), username=username, phone=phone)
+            userinfo = Userdetail(user=User.objects.filter(username=username).first(), username=username)
             userinfo.save()
             user.save()
 
@@ -158,7 +157,6 @@ def profileView(request):
     
     user = request.user
     userDetail = Userdetail.objects.filter(username=user.username).first()
-    phone = userDetail.phone # type: ignore
 
     if request.method == "POST":
         firstName = request.POST['firstName']
@@ -169,7 +167,6 @@ def profileView(request):
         if (firstName != user.first_name) or (lastName != user.last_name) or (phone != userDetail.phone) or (email != user.email): # type: ignore
             user.first_name = firstName
             user.last_name = lastName
-            userDetail.phone = phone # type: ignore
             if email != user.email:
                 send_mail(user=user, email=email, type="verification")
                 user.is_active = False
@@ -179,15 +176,10 @@ def profileView(request):
                 return render(request, 'registeration_success.html', {'email': email})
             
             user.save()
-            userDetail.save() # type: ignore
         else:
             return redirect('/profile')
-    
-    if phone == None:
-        context = {'phone': ''}
-    else:
-        context = {'phone': phone}
-    return render(request, template_name="profile.html", context=context)
+
+    return render(request, template_name="profile.html")
 
 def logoutUser(request):
     if not request.user.is_authenticated:
