@@ -63,7 +63,8 @@ def send_mail(user, email, type):
             "subject": subject,
             "htmlContent": message
         }
-        requests.post(url, json=payload, headers=headers)
+        response = requests.post(url, json=payload, headers=headers)
+        print(f"Brevo response: {response.status_code} - {response.text}")  
 # VIEWS
 def home(request):
     threat_detected_object = Threats_Detected.objects.get(name='threat')
