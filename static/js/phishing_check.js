@@ -88,7 +88,7 @@
 
   // ── Render Result ─────────────────────────────────────────────────────────
   function renderResult(data, scannedUrl) {
-    const isSafe   = data.status === 'SAFE';
+    const isSafe   = data.status.toUpperCase() === 'SAFE';
     const verdictEl= document.getElementById('resultVerdict');
     const urlEl    = document.getElementById('resultUrl');
     const metaEl   = document.getElementById('resultMeta');
