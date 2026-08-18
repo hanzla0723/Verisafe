@@ -16,8 +16,8 @@ from django.core.exceptions import PermissionDenied
 
 import requests
 
-URL_DETECTOR_API_LINK = "https://phishingmodel-production.up.railway.app/scan-url"
-VOICE_DETECTOR_API_LINK = "https://aivoicedetector-production.up.railway.app/scan-voice"
+URL_DETECTOR_API_LINK = os.environ.get("URL_DETECTOR_LINK")
+VOICE_DETECTOR_API_LINK = os.environ.get("VOICE_DETECTOR_LINK")
 
 
 def format_number(n):
@@ -272,13 +272,12 @@ def phishing_analysis(request):
             return None
         
         if request.user.is_authenticated:
-            Urls_Record.objects.create(user=request.user, url=url, verdict=results['label'], confidence=float(results['confidence']), risk_score=float(results['risk_score']), top_signals=results['top_signals'])
+            Urls_Record.objects.create(user=request.user, url=url, verdict=results['label'], confidence=float(results['confidence']), risk_score=float(results['risk_score']))
  
         return JsonResponse({
             'status'     : results['label'],
             'confidence' : float(results['confidence']),
             'risk_score' : float(results['risk_score']),
-            'top_signals': results['top_signals'],
             'duration'   : duration,
         })
  
